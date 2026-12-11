@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { modules, industries, problems } from '../data/site';
+import { features, workflows } from '../data/site';
 ---
 
 <header class="site-header" data-header>
@@ -12,89 +12,47 @@ import { modules, industries, problems } from '../data/site';
     <nav class="nav" aria-label="Navigasi utama">
       <ul class="nav__list">
         <li class="nav__item" data-dd>
-          <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-solusi" data-dd-trigger data-spy="solusi">
-            Solusi <Icon name="chevron" size={16} class="nav__chev" />
-          </button>
-          <div class="dd" id="dd-solusi" data-dd-panel>
-            <div class="dd__card dd__card--solusi">
-              <div class="dd__col">
-                <p class="dd__title">Masalah yang diselesaikan</p>
-                <ul>
-                  {problems.map((p) => (
-                    <li>
-                      <a href="#solusi" class="dd__row">
-                        <span class="dd__ico"><Icon name={p.icon} size={18} /></span>
-                        <span>
-                          <strong>{p.q}</strong>
-                          <small>{p.a}</small>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div class="dd__col">
-                <p class="dd__title">Untuk jenis usaha</p>
-                <ul>
-                  {industries.map((i) => (
-                    <li>
-                      <a href={`#industri`} class="dd__row" data-goto-industry={i.id}>
-                        <span class="dd__ico dd__ico--green"><Icon name={i.icon} size={18} /></span>
-                        <span>
-                          <strong>{i.name}</strong>
-                          <small>{i.desc}</small>
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <a href="#alur" class="dd__feature">
-                <svg class="dd__wave" viewBox="0 0 240 90" aria-hidden="true">
-                  <path d="M-10 60 C 40 20, 80 90, 130 50 S 210 20, 250 40" />
-                  <path d="M-10 74 C 40 34, 80 104, 130 64 S 210 34, 250 54" />
-                </svg>
-                <span class="dd__feature-k">Alur terhubung</span>
-                <strong>Dari pesanan sampai selesai</strong>
-                <span class="link-arrow">Lihat alurnya <Icon name="arrow" size={16} class="icon--arrow" /></span>
-              </a>
-            </div>
-          </div>
-        </li>
-        <li class="nav__item" data-dd>
           <button class="nav__link" type="button" aria-expanded="false" aria-controls="dd-fitur" data-dd-trigger data-spy="fitur">
             Fitur <Icon name="chevron" size={16} class="nav__chev" />
           </button>
           <div class="dd" id="dd-fitur" data-dd-panel>
             <div class="dd__card dd__card--fitur">
-              <p class="dd__title">Modul NataAlur</p>
+              <p class="dd__title">Fitur NataAlur ERP</p>
               <ul class="dd__apps">
-                {modules.map((m) => (
+                {features.map((m) => (
                   <li>
                     <a href="#fitur" class="dd__app" data-goto-module={m.id} style={`--hue:${m.hue}`}>
                       <span class="dd__app-ico"><Icon name={m.icon} size={20} /></span>
                       <span>
                         <strong>{m.name}</strong>
-                        <small>{m.desc}</small>
+                        <small>{m.short}</small>
                       </span>
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="#pesanan" class="dd__app dd__app--flow">
+                    <span class="dd__app-ico"><Icon name="route" size={20} /></span>
+                    <span>
+                      <strong>Alur pesanan</strong>
+                      <small>Dari penawaran sampai pembayaran.</small>
+                    </span>
+                  </a>
+                </li>
               </ul>
               <div class="dd__foot">
-                <span>Modular, saling terhubung, dan bisa disesuaikan.</span>
-                <a href="#fitur" class="link-arrow">Lihat semua modul <Icon name="arrow" size={16} class="icon--arrow" /></a>
+                <span>Cakupan fitur berdasarkan NataAlur ERP v0.22.0.</span>
+                <a href="#fitur" class="link-arrow">Lihat semua fitur <Icon name="arrow" size={16} class="icon--arrow" /></a>
               </div>
             </div>
           </div>
         </li>
-        <li class="nav__item"><a class="nav__link" href="#industri" data-spy="industri">Industri</a></li>
-        <li class="nav__item"><a class="nav__link" href="#implementasi" data-spy="implementasi">Implementasi</a></li>
+        <li class="nav__item"><a class="nav__link" href="#alur-kerja" data-spy="alur-kerja">Alur kerja</a></li>
+        <li class="nav__item"><a class="nav__link" href="#pertanyaan-umum" data-spy="pertanyaan-umum">Pertanyaan umum</a></li>
       </ul>
     </nav>
 
     <div class="header__actions">
-      <a href="#faq" class="btn btn--ghost btn--sm header__faq">FAQ</a>
       <a href="#kontak" class="btn btn--primary btn--sm header__cta">Diskusikan kebutuhan</a>
       <button class="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu" data-burger>
         <span></span><span></span><span></span>
@@ -106,18 +64,9 @@ import { modules, industries, problems } from '../data/site';
   <div class="mnav" id="mobile-menu" data-mnav hidden>
     <div class="mnav__inner">
       <details class="mnav__group">
-        <summary>Solusi <Icon name="chevron" size={18} /></summary>
-        <ul>
-          {problems.map((p) => (
-            <li><a href="#solusi" data-mnav-link><Icon name={p.icon} size={18} /> {p.q}</a></li>
-          ))}
-          <li><a href="#alur" data-mnav-link><Icon name="route" size={18} /> Dari pesanan sampai selesai</a></li>
-        </ul>
-      </details>
-      <details class="mnav__group">
         <summary>Fitur <Icon name="chevron" size={18} /></summary>
         <ul class="mnav__apps">
-          {modules.map((m) => (
+          {features.map((m) => (
             <li>
               <a href="#fitur" data-mnav-link data-goto-module={m.id} style={`--hue:${m.hue}`}>
                 <span class="dd__app-ico"><Icon name={m.icon} size={18} /></span> {m.name}
@@ -126,12 +75,19 @@ import { modules, industries, problems } from '../data/site';
           ))}
         </ul>
       </details>
-      <a class="mnav__link" href="#industri" data-mnav-link>Industri</a>
-      <a class="mnav__link" href="#implementasi" data-mnav-link>Implementasi</a>
-      <a class="mnav__link" href="#faq" data-mnav-link>FAQ</a>
+      <details class="mnav__group">
+        <summary>Alur kerja <Icon name="chevron" size={18} /></summary>
+        <ul>
+          {workflows.map((w) => (
+            <li><a href="#alur-kerja" data-mnav-link data-goto-industry={w.id}><Icon name={w.icon} size={18} /> {w.name}</a></li>
+          ))}
+          <li><a href="#pesanan" data-mnav-link><Icon name="route" size={18} /> Alur pesanan</a></li>
+        </ul>
+      </details>
+      <a class="mnav__link" href="#pertanyaan-umum" data-mnav-link>Pertanyaan umum</a>
       <div class="mnav__cta">
         <a href="#kontak" class="btn btn--primary btn--lg" data-mnav-link>Diskusikan kebutuhan <Icon name="arrow" size={18} class="icon--arrow" /></a>
-        <p>Self-hosted atau private cloud · Instalasi independen per perusahaan</p>
+        <p>Berbasis web · Buka dari ponsel atau komputer</p>
       </div>
     </div>
   </div>
@@ -437,6 +393,10 @@ import { modules, industries, problems } from '../data/site';
     transform: translateY(-2px) scale(1.06);
   }
 
+  .dd__app--flow {
+    --hue: #079f77;
+  }
+
   .dd__foot {
     display: flex;
     justify-content: space-between;
@@ -577,12 +537,6 @@ import { modules, industries, problems } from '../data/site';
   .mnav__cta p {
     font-size: 0.85rem;
     color: var(--muted);
-  }
-
-  @media (max-width: 1080px) {
-    .header__faq {
-      display: none;
-    }
   }
 
   @media (max-width: 960px) {

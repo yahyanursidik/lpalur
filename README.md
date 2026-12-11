@@ -18,9 +18,10 @@ npm run preview    # uji hasil build
 assets-src/            File sumber logo & screenshot (bukan untuk dipublikasikan langsung)
 scripts/prepare-assets.mjs  Membuat favicon, logo transparan, screenshot WebP, og-image
 public/                Aset siap saji (favicon, og-image.png, robots.txt, site.webmanifest, assets/)
-src/data/site.ts       Semua copy: modul, masalah, industri, FAQ, email kontak
-src/components/        Header, Hero, DashboardPreview, ProcessMarquee, Problems, Modules,
-                       Workflow, Industries, Deployment, FAQ, ContactCTA, Footer, Icon, Scribble, MockShell
+src/data/site.ts       Semua copy: fitur, alur kerja, FAQ, email kontak (sesuai naskah, cakupan v0.22.0)
+src/components/        Header, Hero, DashboardPreview, ProcessMarquee, Modules (Fitur),
+                       Workflow (penawaran → pembayaran), Industries (Alur kerja), FAQ, ContactCTA,
+                       Footer, Icon, Scribble, MockShell
 src/layouts/BaseLayout.astro  Meta SEO, OG, canonical, JSON-LD Organization
 src/scripts/main.ts    Interaksi & animasi (mega menu, tab auto-advance, scroll-linked flow, form)
 src/styles/            tokens.css (warna, tipografi, spacing) + global.css
@@ -28,7 +29,7 @@ src/styles/            tokens.css (warna, tipografi, spacing) + global.css
 
 ## Mengganti aset
 
-1. Taruh file baru di `assets-src/` dengan nama yang sama (`mark-source.webp`, `logo-horizontal-source.webp`, `app-produk-jadi.png`).
+1. Taruh file baru di `assets-src/` dengan nama yang sama (`mark-source.webp`, `logo-horizontal-source.webp`, `profil-sku-desktop.png`, `profil-sku-ponsel.png`).
 2. Jalankan `npm run assets`.
 3. Saat file vektor (SVG) logo sudah tersedia, ganti `public/assets/logo-horizontal.webp` dan favicon dengan versi SVG.
 
@@ -37,7 +38,7 @@ src/styles/            tokens.css (warna, tipografi, spacing) + global.css
 Salin `.env.example` menjadi `.env`:
 
 - `PUBLIC_FORM_ENDPOINT` — endpoint Formspree, format `https://formspree.io/f/<id-form>`. Jika kosong, tombol kirim membuka aplikasi email (mailto) dengan pesan terisi.
-- `PUBLIC_CONTACT_EMAIL` — **`halo@nataalur.my.id` masih placeholder; pastikan aktif sebelum publikasi.**
+- `PUBLIC_CONTACT_EMAIL` — email kontak; bawaan `halo@nataalur.my.id` (alamat resmi).
 
 Formspree menerima kiriman JSON (dengan JS) maupun POST biasa (tanpa JS). Field yang dikirim: `nama`, `perusahaan`, `kontak`, `jenis_usaha`, `kebutuhan`, `persetujuan`, `sumber`, plus `_subject` dan `email` (reply-to, hanya bila kontak berupa email). Honeypot memakai nama `_gotcha` yang otomatis disaring Formspree. Di dashboard Formspree, batasi domain ke `nataalur.my.id` (Settings → Allowed domains) dan aktifkan reCAPTCHA/spam filter bila perlu. Karena variabel ini dibaca saat build, set juga di environment variables platform hosting lalu build ulang.
 
@@ -65,7 +66,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 ## Prosedur pembaruan konten
 
-- Teks modul, industri, FAQ, dan kontak: edit `src/data/site.ts`.
+- Teks fitur, alur kerja, FAQ, dan kontak: edit `src/data/site.ts`.
 - Judul/hero/CTA: edit komponen terkait di `src/components/`.
 - Mockup dashboard diberi label **"Ilustrasi tampilan — data contoh"**; screenshot aplikasi diberi label **data demo**. Pertahankan label ini sampai ada data produksi yang terverifikasi.
 - Jangan menambahkan testimonial, logo pelanggan, angka hasil, atau harga paket tanpa bukti dan persetujuan.

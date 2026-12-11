@@ -3,21 +3,22 @@ import Icon from './Icon.astro';
 import Scribble from './Scribble.astro';
 import type { IconName } from '../data/site';
 
+// Teks langkah memakai frasa dari naskah (Pelanggan dan penjualan, Stok, Produksi, Faktur).
 const steps: { t: string; chip: string; icon: IconName; status: string }[] = [
-  { t: 'Pesanan diterima.', chip: 'Order penjualan', icon: 'inbox', status: 'Pesanan diterima' },
-  { t: 'Bahan dan stok diperiksa.', chip: 'Reservasi stok', icon: 'package', status: 'Stok direservasi' },
-  { t: 'Produksi dikerjakan.', chip: 'Perintah kerja & QC', icon: 'factory', status: 'Dalam produksi' },
-  { t: 'Barang dikirim.', chip: 'Packing & surat jalan', icon: 'truck', status: 'Dikirim' },
-  { t: 'Keuangan diperbarui.', chip: 'Invoice & jurnal', icon: 'wallet', status: 'Tercatat di keuangan' },
+  { t: 'Buat penawaran.', chip: 'Dari peluang pelanggan', icon: 'message', status: 'Penawaran dibuat' },
+  { t: 'Alokasikan stok.', chip: 'Stok siap untuk pesanan', icon: 'package', status: 'Stok dialokasikan untuk pesanan' },
+  { t: 'Kerjakan pesanan.', chip: 'Produksi & pemeriksaan', icon: 'factory', status: 'Hasil pemeriksaan dicatat' },
+  { t: 'Kirim barang.', chip: 'Papan gudang & surat jalan', icon: 'truck', status: 'Surat jalan dicetak' },
+  { t: 'Terbitkan faktur.', chip: 'Termin & pembayaran', icon: 'wallet', status: 'Pembayaran tercatat' },
 ];
 ---
 
-<section class="section flow" id="alur" aria-labelledby="alur-title">
+<section class="section flow" id="pesanan" aria-labelledby="pesanan-title">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Alur terhubung</span>
-      <h2 id="alur-title">Dari pesanan sampai <Scribble variant="underline">selesai.</Scribble></h2>
-      <p>Tak perlu memindahkan informasi berkali-kali. Setiap langkah memberi informasi ke bagian berikutnya dengan kontrol yang jelas.</p>
+      <span class="eyebrow">Alur pesanan</span>
+      <h2 id="pesanan-title">Telusuri setiap tagihan hingga <Scribble variant="underline">pembayarannya.</Scribble></h2>
+      <p>Buat penawaran dari peluang yang sedang ditangani, lalu telusuri pesanan, pengiriman, dan faktur dari riwayat pelanggan.</p>
     </div>
 
     <div class="flow__track" data-flow>
@@ -65,7 +66,7 @@ const steps: { t: string; chip: string; icon: IconName; status: string }[] = [
     </div>
 
     <div class="flow__cta" data-reveal>
-      <a href="#implementasi" class="btn">Cara implementasi <Icon name="arrow" size={18} class="icon--arrow" /></a>
+      <a href="#alur-kerja" class="btn">Lihat alur kerja <Icon name="arrow" size={18} class="icon--arrow" /></a>
     </div>
   </div>
 </section>

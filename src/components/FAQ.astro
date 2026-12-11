@@ -3,10 +3,10 @@ import Icon from './Icon.astro';
 import { faqs } from '../data/site';
 ---
 
-<section class="section faq" id="faq" aria-labelledby="faq-title">
+<section class="section faq" id="pertanyaan-umum" aria-labelledby="faq-title">
   <div class="container faq__grid">
     <div class="faq__side" data-reveal>
-      <span class="eyebrow">FAQ</span>
+      <span class="eyebrow">Pertanyaan umum</span>
       <h2 id="faq-title">Pertanyaan yang sering diajukan.</h2>
       <p>Belum menemukan jawabannya? Ceritakan kebutuhan Anda, kami bantu jelaskan.</p>
       <a href="#kontak" class="link-arrow">Tanyakan langsung <Icon name="arrow" size={16} class="icon--arrow" /></a>
@@ -20,7 +20,7 @@ import { faqs } from '../data/site';
             <span class="qa__ico" aria-hidden="true"><Icon name="plus" size={18} stroke={2.2} /></span>
           </summary>
           <div class="qa__body">
-            <p>{f.a}</p>
+            <p set:html={f.a} />
           </div>
         </details>
       ))}
@@ -107,6 +107,13 @@ import { faqs } from '../data/site';
 
   .qa__body {
     overflow: hidden;
+  }
+
+  .qa__body code {
+    font-size: 0.9em;
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--surface-2);
   }
 
   .qa__body p {

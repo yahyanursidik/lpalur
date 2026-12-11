@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Scribble from './Scribble.astro';
-import { site, industries } from '../data/site';
+import { site, workflows } from '../data/site';
 
 const hasEndpoint = Boolean(site.formEndpoint);
 ---
@@ -62,7 +62,7 @@ const hasEndpoint = Boolean(site.formEndpoint);
               <label for="f-jenis">Jenis usaha</label>
               <select id="f-jenis" name="jenis_usaha" required>
                 <option value="" selected disabled>Pilih jenis usaha</option>
-                {industries.map((i) => <option value={i.name}>{i.name}</option>)}
+                {workflows.map((w) => <option value={w.name}>{w.name}</option>)}
                 <option value="Lainnya">Lainnya</option>
               </select>
               <small class="field__err" aria-live="polite"></small>
@@ -70,7 +70,7 @@ const hasEndpoint = Boolean(site.formEndpoint);
           </div>
           <div class="field">
             <label for="f-masalah">Gambaran kebutuhan atau masalah</label>
-            <textarea id="f-masalah" name="kebutuhan" rows="4" required minlength="10" maxlength="1000" placeholder="Contoh: stok bahan di 2 gudang sering tidak sesuai, progres produksi sulit dipantau…"></textarea>
+            <textarea id="f-masalah" name="kebutuhan" rows="4" required minlength="10" maxlength="1000" placeholder="Contoh: 3 outlet dengan harga berbeda, stok bahan antar gudang sering tidak sesuai…"></textarea>
             <small class="field__err" aria-live="polite"></small>
           </div>
 
