@@ -37,8 +37,8 @@ toTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduc
 
 /* ---------- Scroll spy ---------- */
 const spyLinks = $$('[data-spy]');
-// Bagian "alur" berada di bawah menu Solusi.
-const spyMap: Record<string, string> = { solusi: 'solusi', fitur: 'fitur', alur: 'solusi', industri: 'industri', implementasi: 'implementasi' };
+// Bagian "pesanan" (dari penawaran sampai pembayaran) berada di bawah menu Fitur.
+const spyMap: Record<string, string> = { fitur: 'fitur', pesanan: 'fitur', 'alur-kerja': 'alur-kerja', 'pertanyaan-umum': 'pertanyaan-umum' };
 const spyTargets = Object.keys(spyMap)
   .map((id) => document.getElementById(id))
   .filter((el): el is HTMLElement => !!el);
@@ -52,8 +52,8 @@ const spyIO = new IntersectionObserver(
   { rootMargin: '-45% 0px -50% 0px' },
 );
 spyTargets.forEach((t) => spyIO.observe(t));
-// Bagian di luar target spy (hero, FAQ, kontak) mengosongkan penanda aktif.
-['produk', 'faq', 'kontak'].forEach((id) => {
+// Bagian di luar target spy (pratinjau, kontak) mengosongkan penanda aktif.
+['produk', 'kontak'].forEach((id) => {
   const el = document.getElementById(id);
   if (!el) return;
   new IntersectionObserver(

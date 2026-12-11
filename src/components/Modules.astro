@@ -1,52 +1,59 @@
 ---
 import Icon from './Icon.astro';
 import Scribble from './Scribble.astro';
-import { modules } from '../data/site';
+import { features } from '../data/site';
 
-const nameOf = Object.fromEntries(modules.map((m) => [m.id, m.name]));
+// Nama singkat untuk kalimat petunjuk keterhubungan.
+const nameOf: Record<string, string> = {
+  penjualan: 'penjualan',
+  kasir: 'kasir',
+  stok: 'stok',
+  produksi: 'produksi',
+  keuangan: 'faktur',
+  sdm: 'jadwal kerja',
+  laporan: 'laporan',
+};
+const listJoin = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} dan ${xs[xs.length - 1]}`);
 ---
 
 <section class="section modules" id="fitur" aria-labelledby="fitur-title">
   <div class="container">
     <div class="modules__head">
       <div class="section-head" data-reveal>
-        <span class="eyebrow">Modul</span>
-        <h2 id="fitur-title">Pilih yang bisnis Anda <Scribble variant="circle">butuhkan.</Scribble></h2>
-        <p>Modular, saling terhubung, dan bisa disesuaikan dengan proses kerja perusahaan.</p>
+        <span class="eyebrow">Fitur</span>
+        <h2 id="fitur-title">Dari kasir sampai gudang, satu <Scribble variant="circle">data.</Scribble></h2>
+        <p>Cakupan fitur berdasarkan NataAlur ERP v0.22.0.</p>
       </div>
       <p class="modules__hint" data-reveal style="--d:120" aria-live="polite" data-mod-hint>
         <span class="modules__hint-dot" aria-hidden="true"></span>
-        <span data-mod-hint-text>Arahkan atau fokus ke modul untuk melihat keterhubungannya.</span>
+        <span data-mod-hint-text>Arahkan atau fokus ke fitur untuk melihat keterhubungannya.</span>
       </p>
     </div>
 
     <ul class="modules__grid" data-modules>
-      {modules.map((m, i) => (
+      {features.map((m, i) => (
         <li
           class="mcard"
           id={`modul-${m.id}`}
-          style={`--hue:${m.hue};--d:${(i % 4) * 80 + Math.floor(i / 4) * 120}`}
+          style={`--hue:${m.hue};--d:${(i % 3) * 80 + Math.floor(i / 3) * 120}`}
           data-reveal
           data-mod={m.id}
           data-links={m.links.join(',')}
-          data-linknames={m.links.map((l) => nameOf[l]).join(', ')}
+          data-linknames={listJoin(m.links.map((l) => nameOf[l]))}
           data-name={m.name}
           tabindex="0"
         >
           <span class="mcard__app" aria-hidden="true">
             <Icon name={m.icon} size={26} stroke={1.8} />
           </span>
-          <h3>{m.name}</h3>
-          <p>{m.desc}</p>
+          <div class="mcard__body">
+            <h3>{m.name}</h3>
+            <p set:html={m.desc} />
+          </div>
           <span class="mcard__tag" aria-hidden="true"><Icon name="route" size={12} /> Terhubung</span>
         </li>
       ))}
     </ul>
-
-    <p class="modules__note" data-reveal>
-      <Icon name="layers" size={16} />
-      Modul dirancang untuk dipilih bertahap. Ketersediaan tiap modul mengikuti tahap pengembangan dan ruang lingkup implementasi yang disepakati.
-    </p>
   </div>
 </section>
 
@@ -104,8 +111,37 @@ const nameOf = Object.fromEntries(modules.map((m) => [m.id, m.name]));
 
   .modules__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
+  }
+
+  /* Kartu ketujuh (Dashboard dan laporan) memenuhi baris terakhir */
+  .mcard:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .mcard:last-child .mcard__app {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .mcard:last-child p {
+    max-width: 920px;
+  }
+
+  .mcard p code {
+    font-size: 0.88em;
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+
+  .mcard p strong {
+    color: var(--ink-2);
   }
 
   .mcard {
@@ -219,24 +255,23 @@ const nameOf = Object.fromEntries(modules.map((m) => [m.id, m.name]));
     100% { box-shadow: 0 0 0 18px transparent; }
   }
 
-  .modules__note {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: 28px;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
-
-  .modules__note .icon {
-    flex-shrink: 0;
-    margin-top: 3px;
-    color: var(--blue);
-  }
-
   @media (max-width: 1024px) {
     .modules__grid {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .modules__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mcard:last-child {
+      display: block;
+    }
+
+    .mcard:last-child .mcard__app {
+      margin-bottom: 14px;
     }
   }
 
@@ -274,11 +309,11 @@ const nameOf = Object.fromEntries(modules.map((m) => [m.id, m.name]));
     }
 
     .mcard h3 {
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .mcard p {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
     }
 
     .mcard__tag {

@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Scribble from './Scribble.astro';
-import { industries } from '../data/site';
+import { workflows, type IconName } from '../data/site';
 
 const bom = [
   { m: 'Plat kuningan 1 mm', need: '12 lbr', have: '40 lbr', ok: true },
@@ -9,48 +9,43 @@ const bom = [
   { m: 'Cat enamel emas', need: '2 kg', have: '5 kg', ok: true },
   { m: 'Kotak beludru', need: '120 pcs', have: '150 pcs', ok: true },
 ];
-const sizes = ['S', 'M', 'L', 'XL'];
-const colors = ['Navy', 'Hitam', 'Putih'];
-const matrix = [
-  [12, 8, 6],
-  [24, 16, 10],
-  [20, 14, 8],
-  [8, 6, 4],
+const recipe = [
+  { m: 'Espresso blend', use: '18 g', have: '2,4 kg', ok: true },
+  { m: 'Susu UHT', use: '150 ml', have: '6 L', ok: false },
+  { m: 'Gula aren cair', use: '20 ml', have: '3,2 L', ok: true },
+  { m: 'Cup 16 oz', use: '1 pcs', have: '420 pcs', ok: true },
 ];
-const locs = [
-  { n: 'Gudang Pusat', v: 82, s: '1.240 pcs', tone: 'blue' },
-  { n: 'Toko 1', v: 46, s: '380 pcs', tone: 'green' },
-  { n: 'Toko 2', v: 14, s: '96 pcs', tone: 'amber' },
+const locs: { n: string; v: number; s: string; tone: string; icon: IconName }[] = [
+  { n: 'Gudang Pusat · stok siap', v: 78, s: '1.120 pcs', tone: 'blue', icon: 'building' },
+  { n: 'Dalam perjalanan', v: 12, s: '120 pcs', tone: 'amber', icon: 'truck' },
+  { n: 'Cabang Bandung', v: 34, s: '380 pcs', tone: 'green', icon: 'store' },
 ];
 ---
 
-<section class="section ind" id="industri" aria-labelledby="industri-title">
+<section class="section ind" id="alur-kerja" aria-labelledby="alur-kerja-title">
   <div class="container">
     <div class="section-head" data-reveal>
-      <span class="eyebrow">Industri</span>
-      <h2 id="industri-title">Bisnis berbeda. Alur tetap bisa <Scribble variant="brush">tertata.</Scribble></h2>
+      <span class="eyebrow">Alur kerja</span>
+      <h2 id="alur-kerja-title">Bisnis berbeda. Alur tetap bisa <Scribble variant="brush">tertata.</Scribble></h2>
     </div>
 
     <div class="ind__wrap" data-ind>
-      <div class="ind__tabs" role="tablist" aria-orientation="vertical" aria-label="Jenis usaha" data-reveal>
-        {industries.map((ind, i) => (
+      <div class="ind__tabs" role="tablist" aria-orientation="vertical" aria-label="Contoh alur kerja" data-reveal>
+        {workflows.map((w, i) => (
           <button
             class="itab"
             type="button"
             role="tab"
-            id={`ind-tab-${ind.id}`}
-            data-ind-id={ind.id}
-            aria-controls={`ind-panel-${ind.id}`}
+            id={`ind-tab-${w.id}`}
+            data-ind-id={w.id}
+            aria-controls={`ind-panel-${w.id}`}
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
           >
-            <span class="itab__ico"><Icon name={ind.icon} size={20} /></span>
+            <span class="itab__ico"><Icon name={w.icon} size={20} /></span>
             <span class="itab__txt">
-              <strong>{ind.name}</strong>
-              <span class="itab__desc">{ind.desc}</span>
-              <ul class="itab__pts">
-                {ind.points.map((p) => <li><Icon name="check" size={14} stroke={2.6} /> {p}</li>)}
-              </ul>
+              <strong>{w.name}.</strong>
+              <span class="itab__desc">{w.desc}</span>
             </span>
             <i class="itab__prog" aria-hidden="true"></i>
           </button>
@@ -58,19 +53,19 @@ const locs = [
       </div>
 
       <div class="ind__stage" data-reveal="scale" style="--d:120">
-        <!-- Manufaktur -->
-        <div class="ipanel is-active" role="tabpanel" id="ind-panel-manufaktur" aria-labelledby="ind-tab-manufaktur">
+        <!-- Workshop atau konveksi pesanan -->
+        <div class="ipanel is-active" role="tabpanel" id="ind-panel-workshop" aria-labelledby="ind-tab-workshop">
           <div class="icard">
             <div class="icard__h">
               <div><small>Perintah kerja</small><strong>WO-0231 · Medali kegiatan</strong></div>
-              <span class="ibadge blue">Dikerjakan</span>
+              <span class="ibadge amber">Cek mutu</span>
             </div>
             <div class="istages">
-              {['Material', 'Cetak', 'Finishing', 'QC', 'Barang jadi'].map((s, k) => (
-                <span class:list={['istage', { done: k < 2, now: k === 2 }]} style={`--k:${k}`}>{s}</span>
+              {['Desain disetujui', 'Bahan', 'Produksi', 'Cek mutu', 'Kirim & faktur'].map((st, k) => (
+                <span class:list={['istage', { done: k < 3, now: k === 3 }]} style={`--k:${k}`}>{st}</span>
               ))}
             </div>
-            <p class="icard__sub">Kebutuhan material</p>
+            <p class="icard__sub">Kebutuhan bahan</p>
             <div class="ibom">
               {bom.map((b, k) => (
                 <div class="ibom__r" style={`--k:${k}`}>
@@ -84,42 +79,46 @@ const locs = [
           </div>
         </div>
 
-        <!-- Konveksi -->
-        <div class="ipanel" role="tabpanel" id="ind-panel-konveksi" aria-labelledby="ind-tab-konveksi" hidden>
+        <!-- Toko dengan beberapa outlet -->
+        <div class="ipanel" role="tabpanel" id="ind-panel-toko" aria-labelledby="ind-tab-toko" hidden>
           <div class="icard">
             <div class="icard__h">
-              <div><small>Pesanan custom</small><strong>SO-0098 · Kemeja seragam</strong></div>
-              <span class="ibadge amber">Material dicek</span>
+              <div><small>Resep POS · Outlet Kemang</small><strong>Kopi susu gula aren · Rp 28.000</strong></div>
+              <span class="ibadge green">Lunas</span>
             </div>
-            <div class="imatrix">
-              <span></span>
-              {colors.map((c) => <span class="imatrix__h"><i class={`sw sw--${c.toLowerCase()}`}></i>{c}</span>)}
-              {sizes.map((sz, r) => (
-                <>
-                  <span class="imatrix__h">{sz}</span>
-                  {matrix[r].map((v, c) => <span class="imatrix__c" style={`--k:${r * 3 + c};--a:${v / 24}`}>{v}</span>)}
-                </>
+            <p class="icard__sub">Pemakaian bahan per porsi, dalam satuan gudang</p>
+            <div class="ibom">
+              {recipe.map((b, k) => (
+                <div class="ibom__r" style={`--k:${k}`}>
+                  <span class="ibom__m">{b.m}</span>
+                  <span>Pakai {b.use}</span>
+                  <span>Stok {b.have}</span>
+                  <span class:list={['ibadge', b.ok ? 'green' : 'amber']}>{b.ok ? 'Cukup' : 'Dekati minimum'}</span>
+                </div>
               ))}
             </div>
             <div class="imeta">
-              <span><Icon name="layers" size={14} /> 12 varian</span>
-              <span><Icon name="package" size={14} /> Kain drill · 168 m</span>
-              <span><Icon name="wrench" size={14} /> Bordir logo</span>
+              <span><Icon name="store" size={14} /> Outlet Depok · Rp 26.000</span>
+              <span><Icon name="layers" size={14} /> Harga &amp; resep per outlet</span>
+            </div>
+            <div class="isuggest">
+              <Icon name="cart" size={16} />
+              <span>Rencana restok: <strong>Susu UHT</strong> → pembelian pemasok</span>
             </div>
           </div>
         </div>
 
-        <!-- Distributor -->
+        <!-- Distributor dengan gudang pusat -->
         <div class="ipanel" role="tabpanel" id="ind-panel-distributor" aria-labelledby="ind-tab-distributor" hidden>
           <div class="icard">
             <div class="icard__h">
-              <div><small>Stok per lokasi</small><strong>Pin souvenir emas</strong></div>
-              <span class="ibadge green">3 lokasi</span>
+              <div><small>Transfer antargudang · TRF-0087</small><strong>Gudang Pusat → Cabang Bandung</strong></div>
+              <span class="ibadge amber">Dalam perjalanan</span>
             </div>
             <div class="ilocs">
               {locs.map((l, k) => (
                 <div class="iloc" style={`--k:${k}`}>
-                  <span class="iloc__ico"><Icon name={k === 0 ? 'building' : 'store'} size={18} /></span>
+                  <span class="iloc__ico"><Icon name={l.icon} size={18} /></span>
                   <div class="iloc__b">
                     <p><strong>{l.n}</strong><span>{l.s}</span></p>
                     <div class="mk-prog"><span class={l.tone} style={`--p:${l.v}%`}></span></div>
@@ -128,8 +127,8 @@ const locs = [
               ))}
             </div>
             <div class="isuggest">
-              <Icon name="migrate" size={16} />
-              <span>Saran transfer: <strong>120 pcs</strong> Gudang Pusat → Toko 2</span>
+              <Icon name="inbox" size={16} />
+              <span>Papan gudang · Cabang Bandung: <strong>konfirmasi penerimaan 120 pcs</strong></span>
             </div>
           </div>
         </div>
@@ -429,48 +428,6 @@ const locs = [
     font-weight: 600;
   }
 
-  .imatrix {
-    display: grid;
-    grid-template-columns: 52px repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 18px;
-  }
-
-  .imatrix__h {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--ink-2);
-    padding: 6px 0;
-  }
-
-  .sw {
-    width: 12px;
-    height: 12px;
-    border-radius: 4px;
-    border: 1px solid var(--border-2);
-  }
-
-  .sw--navy { background: #1f2f5c; }
-  .sw--hitam { background: #1d1d1f; }
-  .sw--putih { background: #fff; }
-
-  .imatrix__c {
-    display: grid;
-    place-items: center;
-    height: 40px;
-    border-radius: 9px;
-    font-family: var(--font-head);
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--ink);
-    background: color-mix(in srgb, var(--green) calc(var(--a) * 38%), white);
-    border: 1px solid color-mix(in srgb, var(--green) calc(var(--a) * 30%), var(--border));
-  }
-
   .imeta {
     display: flex;
     flex-wrap: wrap;
@@ -559,7 +516,6 @@ const locs = [
 
   /* Animasi isi panel */
   .ipanel .ibom__r,
-  .ipanel .imatrix__c,
   .ipanel .iloc,
   .ipanel .istage {
     opacity: 0;
@@ -569,7 +525,6 @@ const locs = [
   }
 
   .ipanel.is-active .ibom__r,
-  .ipanel.is-active .imatrix__c,
   .ipanel.is-active .iloc,
   .ipanel.is-active .istage {
     opacity: 1;

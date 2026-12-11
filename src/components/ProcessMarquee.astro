@@ -3,21 +3,25 @@ import Icon from './Icon.astro';
 import type { IconName } from '../data/site';
 
 const steps: { t: string; i: IconName }[] = [
-  { t: 'Pengajuan pembelian', i: 'clipboard' },
-  { t: 'Purchase order', i: 'cart' },
-  { t: 'Penerimaan barang', i: 'inbox' },
-  { t: 'Stok per lokasi', i: 'package' },
+  { t: 'Penawaran', i: 'message' },
+  { t: 'Pesanan', i: 'receipt' },
+  { t: 'Kasir & shift', i: 'store' },
+  { t: 'Stok antargudang', i: 'package' },
+  { t: 'Stok opname', i: 'clipboard' },
+  { t: 'Pembelian pemasok', i: 'cart' },
   { t: 'Perintah produksi', i: 'factory' },
-  { t: 'Quality control', i: 'clipcheck' },
-  { t: 'Scan barcode & QR', i: 'qr' },
-  { t: 'Packing & surat jalan', i: 'truck' },
-  { t: 'Invoice & POS', i: 'receipt' },
-  { t: 'Kas, bank & jurnal', i: 'book' },
-  { t: 'Laporan', i: 'chart' },
+  { t: 'Pemeriksaan mutu', i: 'clipcheck' },
+  { t: 'Papan gudang', i: 'inbox' },
+  { t: 'Surat jalan', i: 'truck' },
+  { t: 'Faktur & termin', i: 'wallet' },
+  { t: 'Mutasi rekening', i: 'book' },
+  { t: 'QR absensi', i: 'qr' },
+  { t: 'Slip gaji PDF', i: 'users' },
+  { t: 'Laporan Excel', i: 'chart' },
 ];
 ---
 
-<div class="marquee" aria-label="Contoh alur proses yang dirancang terhubung di NataAlur">
+<div class="marquee" aria-label="Proses yang tercatat di NataAlur ERP">
   <ul class="sr-only">
     {steps.map((s) => <li>{s.t}</li>)}
   </ul>

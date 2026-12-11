@@ -4,7 +4,7 @@ import MockShell from './MockShell.astro';
 
 const tabs = [
   { id: 'ringkasan', label: 'Ringkasan', icon: 'layers', caption: 'Ilustrasi tampilan — data contoh' },
-  { id: 'katalog', label: 'Katalog produk', icon: 'package', caption: 'Tangkapan layar aplikasi dalam pengembangan — data demo' },
+  { id: 'sku', label: 'Profil SKU', icon: 'package', caption: 'Tangkapan layar NataAlur — data demo' },
   { id: 'produksi', label: 'Produksi', icon: 'factory', caption: 'Ilustrasi tampilan — data contoh' },
   { id: 'gudang', label: 'Gudang', icon: 'building', caption: 'Ilustrasi tampilan — data contoh' },
 ] as const;
@@ -126,17 +126,17 @@ const moves = [
             </div>
           </div>
 
-          <!-- 2. Katalog (screenshot nyata) -->
-          <div class="pv__panel" role="tabpanel" id="pv-panel-katalog" aria-labelledby="pv-tab-katalog" hidden>
+          <!-- 2. Profil SKU (tangkapan layar nyata, data demo) -->
+          <div class="pv__panel" role="tabpanel" id="pv-panel-sku" aria-labelledby="pv-tab-sku" hidden>
             <picture>
-              <source media="(max-width: 700px)" srcset="/assets/app-produk-jadi-960.webp" type="image/webp" />
+              <source media="(max-width: 700px)" srcset="/assets/profil-sku-desktop-960.webp" type="image/webp" />
               <img
-                src="/assets/app-produk-jadi.webp"
-                width="1883"
-                height="902"
+                src="/assets/profil-sku-desktop.webp"
+                width="1440"
+                height="1042"
                 loading="lazy"
                 decoding="async"
-                alt="Tangkapan layar halaman Katalog Produk jadi di aplikasi NataAlur: daftar barang dengan SKU, status ketersediaan seperti Out of stock, Pre-order pelanggan, In stock, serta jumlah ready. Berisi data demo."
+                alt="Profil SKU NataAlur di desktop dengan tab Dokumen dan riwayat revisi spesifikasi."
               />
             </picture>
           </div>
@@ -219,16 +219,30 @@ const moves = [
       <!-- Kartu melayang (ilustrasi) -->
       <div class="pv__float pv__float--a" aria-hidden="true" data-parallax="-0.06">
         <span class="pv__float-ico g"><Icon name="check" size={16} stroke={2.6} /></span>
-        <div><strong>SO-0142 siap dikirim</strong><small>Surat jalan dibuat otomatis</small></div>
+        <div><strong>SO-0142 lolos cek mutu</strong><small>Siapkan pengiriman &amp; surat jalan</small></div>
       </div>
       <div class="pv__float pv__float--b" aria-hidden="true" data-parallax="0.08">
-        <span class="pv__float-ico a"><Icon name="package" size={16} /></span>
-        <div><strong>Stok bahan menipis</strong><small>Plat kuningan · sisa 12 lbr</small></div>
+        <span class="pv__float-ico a"><Icon name="bell" size={16} /></span>
+        <div><strong>Stok minimum</strong><small>Plat kuningan · sisa 12 lbr</small></div>
       </div>
       <div class="pv__float pv__float--c" aria-hidden="true" data-parallax="-0.1">
-        <span class="pv__float-ico b"><Icon name="qr" size={16} /></span>
-        <div><strong>Scan WO-0231</strong><small>Tahap: finishing</small></div>
+        <span class="pv__float-ico b"><Icon name="wallet" size={16} /></span>
+        <div><strong>INV-0142 · termin 30 hari</strong><small>Uang muka diterima · sisa tagihan tercatat</small></div>
       </div>
+
+      <!-- Tampilan ponsel untuk Profil SKU (tangkapan layar nyata, data demo) -->
+      <figure class="pv__phone" data-parallax="-0.05">
+        <div class="pv__phone-frame">
+          <img
+            src="/assets/profil-sku-ponsel.webp"
+            width="391"
+            height="1345"
+            loading="lazy"
+            decoding="async"
+            alt="Profil SKU NataAlur di ponsel dengan pemilih bagian produk dan dokumen teknis."
+          />
+        </div>
+      </figure>
     </div>
 
     <p class="pv__caption" data-pv-caption aria-live="polite">
@@ -1058,6 +1072,61 @@ const moves = [
     right: 8%;
     bottom: -26px;
     animation-delay: -4s;
+  }
+
+  /* Ponsel: muncul saat tab Profil SKU aktif */
+  .pv__phone {
+    position: absolute;
+    right: -34px;
+    bottom: -48px;
+    width: 196px;
+    z-index: 3;
+    translate: 0 var(--py, 0px);
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+    pointer-events: none;
+  }
+
+  .pv__phone-frame {
+    height: 400px;
+    overflow: hidden;
+    padding: 8px;
+    border-radius: 30px;
+    background: #172b38;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pv__phone-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 22px;
+    background: #fff;
+  }
+
+  .pv__stage:has(#pv-panel-sku.is-active) .pv__phone {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pv__stage:has(#pv-panel-sku.is-active) .pv__float--b,
+  .pv__stage:has(#pv-panel-sku.is-active) .pv__float--c {
+    opacity: 0;
+  }
+
+  .pv__float--b,
+  .pv__float--c {
+    transition: opacity 0.4s var(--ease);
+  }
+
+  @media (max-width: 1240px) {
+    .pv__phone { right: -8px; }
+  }
+
+  @media (max-width: 760px) {
+    .pv__phone { display: none; }
   }
 
   @keyframes float {
