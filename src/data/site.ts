@@ -6,7 +6,7 @@ export const site = {
   description:
     'Kelola pesanan, kasir, stok antar gudang, produksi, faktur, dan gaji dengan NataAlur ERP. Pantau cabang dari ponsel atau komputer.',
   tagline: 'Menata Alur, Menguatkan Usaha.',
-  // Placeholder — pastikan kanal ini aktif sebelum dipublikasikan.
+  // Email kontak resmi (dikonfirmasi pemilik). Bisa ditimpa lewat PUBLIC_CONTACT_EMAIL.
   email: import.meta.env.PUBLIC_CONTACT_EMAIL || 'halo@nataalur.my.id',
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
 };

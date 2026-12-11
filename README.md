@@ -38,7 +38,7 @@ src/styles/            tokens.css (warna, tipografi, spacing) + global.css
 Salin `.env.example` menjadi `.env`:
 
 - `PUBLIC_FORM_ENDPOINT` — endpoint Formspree, format `https://formspree.io/f/<id-form>`. Jika kosong, tombol kirim membuka aplikasi email (mailto) dengan pesan terisi.
-- `PUBLIC_CONTACT_EMAIL` — **`halo@nataalur.my.id` masih placeholder; pastikan aktif sebelum publikasi.**
+- `PUBLIC_CONTACT_EMAIL` — email kontak; bawaan `halo@nataalur.my.id` (alamat resmi).
 
 Formspree menerima kiriman JSON (dengan JS) maupun POST biasa (tanpa JS). Field yang dikirim: `nama`, `perusahaan`, `kontak`, `jenis_usaha`, `kebutuhan`, `persetujuan`, `sumber`, plus `_subject` dan `email` (reply-to, hanya bila kontak berupa email). Honeypot memakai nama `_gotcha` yang otomatis disaring Formspree. Di dashboard Formspree, batasi domain ke `nataalur.my.id` (Settings → Allowed domains) dan aktifkan reCAPTCHA/spam filter bila perlu. Karena variabel ini dibaca saat build, set juga di environment variables platform hosting lalu build ulang.
 
