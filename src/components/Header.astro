@@ -34,8 +34,8 @@ import { features, workflows } from '../data/site';
                   <a href="#pesanan" class="dd__app dd__app--flow">
                     <span class="dd__app-ico"><Icon name="route" size={20} /></span>
                     <span>
-                      <strong>Dari penawaran sampai pembayaran</strong>
-                      <small>Satu pesanan, satu jejak.</small>
+                      <strong>Alur pesanan</strong>
+                      <small>Dari penawaran sampai pembayaran.</small>
                     </span>
                   </a>
                 </li>
@@ -81,7 +81,7 @@ import { features, workflows } from '../data/site';
           {workflows.map((w) => (
             <li><a href="#alur-kerja" data-mnav-link data-goto-industry={w.id}><Icon name={w.icon} size={18} /> {w.name}</a></li>
           ))}
-          <li><a href="#pesanan" data-mnav-link><Icon name="route" size={18} /> Dari penawaran sampai pembayaran</a></li>
+          <li><a href="#pesanan" data-mnav-link><Icon name="route" size={18} /> Alur pesanan</a></li>
         </ul>
       </details>
       <a class="mnav__link" href="#pertanyaan-umum" data-mnav-link>Pertanyaan umum</a>

@@ -3,21 +3,22 @@ import Icon from './Icon.astro';
 import Scribble from './Scribble.astro';
 import type { IconName } from '../data/site';
 
+// Teks langkah memakai frasa dari naskah (Pelanggan dan penjualan, Stok, Produksi, Faktur).
 const steps: { t: string; chip: string; icon: IconName; status: string }[] = [
-  { t: 'Penawaran dibuat.', chip: 'Dari peluang pelanggan', icon: 'message', status: 'Penawaran dikirim' },
-  { t: 'Pesanan dikonfirmasi.', chip: 'Stok dialokasikan', icon: 'package', status: 'Stok dialokasikan' },
-  { t: 'Barang disiapkan.', chip: 'Perintah produksi & cek mutu', icon: 'factory', status: 'Lolos pemeriksaan mutu' },
-  { t: 'Barang dikirim.', chip: 'Papan gudang & surat jalan', icon: 'truck', status: 'Dikirim dengan surat jalan' },
-  { t: 'Tagihan dilunasi.', chip: 'Faktur, termin & pembayaran', icon: 'wallet', status: 'Lunas' },
+  { t: 'Buat penawaran.', chip: 'Dari peluang pelanggan', icon: 'message', status: 'Penawaran dibuat' },
+  { t: 'Alokasikan stok.', chip: 'Stok siap untuk pesanan', icon: 'package', status: 'Stok dialokasikan untuk pesanan' },
+  { t: 'Kerjakan pesanan.', chip: 'Produksi & pemeriksaan', icon: 'factory', status: 'Hasil pemeriksaan dicatat' },
+  { t: 'Kirim barang.', chip: 'Papan gudang & surat jalan', icon: 'truck', status: 'Surat jalan dicetak' },
+  { t: 'Terbitkan faktur.', chip: 'Termin & pembayaran', icon: 'wallet', status: 'Pembayaran tercatat' },
 ];
 ---
 
 <section class="section flow" id="pesanan" aria-labelledby="pesanan-title">
   <div class="container">
     <div class="section-head section-head--center" data-reveal>
-      <span class="eyebrow">Dari penawaran sampai pembayaran</span>
-      <h2 id="pesanan-title">Satu pesanan, satu jejak yang bisa <Scribble variant="underline">ditelusuri.</Scribble></h2>
-      <p>Penjualan melihat status pesanan, gudang tahu barang yang perlu disiapkan, dan keuangan menelusuri tagihan hingga pembayarannya.</p>
+      <span class="eyebrow">Alur pesanan</span>
+      <h2 id="pesanan-title">Telusuri setiap tagihan hingga <Scribble variant="underline">pembayarannya.</Scribble></h2>
+      <p>Buat penawaran dari peluang yang sedang ditangani, lalu telusuri pesanan, pengiriman, dan faktur dari riwayat pelanggan.</p>
     </div>
 
     <div class="flow__track" data-flow>
