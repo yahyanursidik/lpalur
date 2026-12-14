@@ -37,12 +37,22 @@ src/styles/            tokens.css (warna, tipografi, spacing) + global.css
 
 Salin `.env.example` menjadi `.env`:
 
-- `PUBLIC_FORM_ENDPOINT` — endpoint Formspree, format `https://formspree.io/f/<id-form>`. Jika kosong, tombol kirim membuka aplikasi email (mailto) dengan pesan terisi.
-- `PUBLIC_CONTACT_EMAIL` — email kontak; bawaan `halo@nataalur.my.id` (alamat resmi).
+- `PUBLIC_FORM_ENDPOINT` — opsional. Jika kosong, pesan dikirim lewat [FormSubmit](https://formsubmit.co) langsung ke `PUBLIC_CONTACT_EMAIL` (JavaScript memakai `https://formsubmit.co/ajax/<email>`, tanpa JavaScript memakai `https://formsubmit.co/<email>`).
+- `PUBLIC_CONTACT_EMAIL` — email kontak sekaligus penerima pesan formulir; bawaan `natasolusi@proton.me`.
 
-Formspree menerima kiriman JSON (dengan JS) maupun POST biasa (tanpa JS). Field yang dikirim: `nama`, `perusahaan`, `kontak`, `jenis_usaha`, `kebutuhan`, `persetujuan`, `sumber`, plus `_subject` dan `email` (reply-to, hanya bila kontak berupa email). Honeypot memakai nama `_gotcha` yang otomatis disaring Formspree. Di dashboard Formspree, batasi domain ke `nataalur.my.id` (Settings → Allowed domains) dan aktifkan reCAPTCHA/spam filter bila perlu. Karena variabel ini dibaca saat build, set juga di environment variables platform hosting lalu build ulang.
+**Aktivasi FormSubmit (sekali saja):** kiriman pertama memicu email konfirmasi ke `natasolusi@proton.me`. Klik tautan aktivasinya; sebelum itu pesan belum diteruskan. Setelah aktif, FormSubmit memberi kode acak pengganti alamat email — isi `PUBLIC_FORM_ENDPOINT=https://formsubmit.co/ajax/<kode-acak>` di Vercel agar alamat email tidak terlihat di kode halaman, lalu build ulang.
 
-Proteksi sisi klien: validasi, honeypot `_gotcha`, dan jeda 60 detik antar kiriman. Rate limiting tetap wajib di sisi endpoint.
+Field yang dikirim: `nama`, `perusahaan`, `kontak`, `jenis_usaha`, `kebutuhan`, `persetujuan`, `sumber`, plus `_subject`, `_template=table`, dan `_replyto` (hanya bila kontak berupa email, sehingga email bisa langsung dibalas).
+
+Proteksi sederhana di sisi peramban (`src/scripts/main.ts`):
+
+- Honeypot `_honey` tersembunyi; bila terisi, kiriman diabaikan diam-diam.
+- Jeda minimal 4 detik sejak halaman dibuka sebelum kiriman diproses.
+- Pertanyaan hitungan acak (mis. `5 + 3`) yang wajib dijawab benar.
+- Pesan dengan lebih dari satu tautan ditolak.
+- Jeda 60 detik antar kiriman dari peramban yang sama.
+
+Tanpa JavaScript, formulir tetap terkirim ke FormSubmit yang menampilkan reCAPTCHA-nya sendiri. Proteksi ini menyaring bot sederhana; penyaringan spam utama tetap di FormSubmit.
 
 ## Deployment
 
@@ -58,7 +68,7 @@ Setelah domain aktif: pastikan HTTPS, cek `https://nataalur.my.id/sitemap-index.
 Header keamanan yang disarankan (atur di platform hosting):
 
 ```
-Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io mailto:; frame-ancestors 'none'
+Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; frame-ancestors 'none'
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -69,5 +79,5 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 - Teks fitur, alur kerja, FAQ, dan kontak: edit `src/data/site.ts`.
 - Judul/hero/CTA: edit komponen terkait di `src/components/`.
 - Mockup dashboard diberi label **"Ilustrasi tampilan — data contoh"**; screenshot aplikasi diberi label **data demo**. Pertahankan label ini sampai ada data produksi yang terverifikasi.
-- Jangan menambahkan testimonial, logo pelanggan, angka hasil, atau harga paket tanpa bukti dan persetujuan.
+- Jangan menambahkan testimonial, logo pelanggan, angka hasil, atau harga paket tanpa bukti dan persetujuan. Logo pengguna ada di `clients` pada `src/data/site.ts` (sumber gambar di `assets-src/klien-*`).
 - Halaman `/kebijakan-privasi` masih **draf** — tinjau sebelum publikasi.

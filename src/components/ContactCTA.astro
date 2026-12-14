@@ -3,7 +3,10 @@ import Icon from './Icon.astro';
 import Scribble from './Scribble.astro';
 import { site, workflows } from '../data/site';
 
-const hasEndpoint = Boolean(site.formEndpoint);
+// Tanpa PUBLIC_FORM_ENDPOINT, pesan dikirim lewat FormSubmit ke email kontak.
+// Versi /ajax/ dipakai oleh JavaScript; versi biasa jadi cadangan bila JavaScript mati.
+const ajaxEndpoint = site.formEndpoint || `https://formsubmit.co/ajax/${site.email}`;
+const postEndpoint = site.formEndpoint || `https://formsubmit.co/${site.email}`;
 ---
 
 <section class="section cta" id="kontak" aria-labelledby="kontak-title">
@@ -32,11 +35,10 @@ const hasEndpoint = Boolean(site.formEndpoint);
         <form
           class="lead"
           data-lead
-          data-endpoint={site.formEndpoint}
+          data-endpoint={ajaxEndpoint}
           data-email={site.email}
-          action={hasEndpoint ? site.formEndpoint : `mailto:${site.email}`}
+          action={postEndpoint}
           method="post"
-          enctype={hasEndpoint ? undefined : 'text/plain'}
           novalidate
         >
           <p class="lead__title">Diskusikan kebutuhan</p>
@@ -74,11 +76,21 @@ const hasEndpoint = Boolean(site.formEndpoint);
             <small class="field__err" aria-live="polite"></small>
           </div>
 
-          <!-- Honeypot anti-spam (nama `_gotcha` dikenali Formspree): biarkan kosong -->
-          {hasEndpoint && <input type="hidden" name="_subject" value="Inquiry NataAlur dari nataalur.my.id" />}
+          <!-- Pertanyaan keamanan sederhana: diacak dan diaktifkan oleh JavaScript -->
+          <div class="field field--cek" data-cek hidden>
+            <label for="f-cek">Pertanyaan keamanan: berapa hasil <span data-cek-q>3 + 4</span>?</label>
+            <input id="f-cek" name="cek" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Jawaban angka" />
+            <small class="field__err" aria-live="polite"></small>
+          </div>
+
+          <!-- Hanya dibaca FormSubmit saat dikirim tanpa JavaScript -->
+          <input type="hidden" name="_subject" value="Inquiry NataAlur dari nataalur.my.id" />
+          <input type="hidden" name="_template" value="table" />
+
+          <!-- Honeypot anti-spam (nama `_honey` dikenali FormSubmit): biarkan kosong -->
           <div class="hp" aria-hidden="true">
             <label for="f-web">Website</label>
-            <input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+            <input id="f-web" name="_honey" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
           <label class="check">
@@ -300,6 +312,14 @@ const hasEndpoint = Boolean(site.formEndpoint);
 
   .field__err:empty {
     display: none;
+  }
+
+  .field--cek[hidden] {
+    display: none;
+  }
+
+  .field--cek input {
+    max-width: 180px;
   }
 
   .hp {

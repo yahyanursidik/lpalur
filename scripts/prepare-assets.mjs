@@ -89,6 +89,13 @@ await sharp(shot).webp({ quality: 86 }).toFile(`${OUT}/assets/profil-sku-desktop
 await sharp(shot).resize({ width: 960 }).webp({ quality: 84 }).toFile(`${OUT}/assets/profil-sku-desktop-960.webp`);
 await sharp(`${SRC}/profil-sku-ponsel.png`).webp({ quality: 86 }).toFile(`${OUT}/assets/profil-sku-ponsel.webp`);
 
+// --- Logo pengguna (sumber sudah berlatar transparan; cukup dipangkas) ---
+await mkdir(`${OUT}/assets/klien`, { recursive: true });
+const bac = await sharp(`${SRC}/klien-bac-source.webp`).trim({ threshold: 1 }).png().toBuffer();
+await sharp(bac).resize({ height: 160 }).webp({ quality: 92, alphaQuality: 100 }).toFile(`${OUT}/assets/klien/bac.webp`);
+const bacOut = await sharp(`${OUT}/assets/klien/bac.webp`).metadata();
+console.log('logo BAC', bacOut.width, bacOut.height);
+
 // --- OG image 1200x630 ---
 const ogLogo = await sharp(logo).resize({ width: 560 }).png().toBuffer();
 const ogLogoMeta = await sharp(ogLogo).metadata();
