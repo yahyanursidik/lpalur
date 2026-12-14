@@ -6,10 +6,22 @@ export const site = {
   description:
     'Kelola pesanan, kasir, stok antar gudang, produksi, faktur, dan gaji dengan NataAlur ERP. Pantau cabang dari ponsel atau komputer.',
   tagline: 'Menata Alur, Menguatkan Usaha.',
-  // Email kontak resmi (dikonfirmasi pemilik). Bisa ditimpa lewat PUBLIC_CONTACT_EMAIL.
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL || 'halo@nataalur.my.id',
+  // Email kontak resmi. Bisa ditimpa lewat PUBLIC_CONTACT_EMAIL.
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL || 'natasolusi@proton.me',
+  // Endpoint formulir. Kosong → dikirim lewat FormSubmit ke alamat email di atas.
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
 };
+
+/** Usaha yang memakai NataAlur (logo dipasang atas persetujuan pemilik situs). */
+export const clients = [
+  {
+    name: 'CV. Berkah Abadi Creative',
+    url: 'https://www.bacatribut.com/',
+    logo: '/assets/klien/bac.webp',
+    width: 483,
+    height: 160,
+  },
+];
 
 export type IconName =
   | 'package' | 'factory' | 'cart' | 'receipt' | 'wallet' | 'qr' | 'truck' | 'chart'

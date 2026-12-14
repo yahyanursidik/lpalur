@@ -1,0 +1,75 @@
+---
+import { clients } from '../data/site';
+---
+
+<section class="clients" aria-labelledby="clients-title">
+  <div class="container clients__inner" data-reveal>
+    <p id="clients-title" class="clients__label">Digunakan oleh</p>
+    <ul class="clients__list">
+      {clients.map((c) => (
+        <li>
+          <a href={c.url} class="clients__item" target="_blank" rel="noopener" title={c.name}>
+            <img src={c.logo} alt={c.name} width={c.width} height={c.height} loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .clients {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0 clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .clients__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .clients__label {
+    font-family: var(--font-head);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .clients__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 40px;
+  }
+
+  .clients__item {
+    display: block;
+    padding: 12px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s var(--ease);
+  }
+
+  .clients__item:hover {
+    border-color: var(--border-2);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+  }
+
+  .clients__item img {
+    display: block;
+    width: auto;
+    height: 52px;
+  }
+
+  @media (max-width: 480px) {
+    .clients__item img {
+      height: 44px;
+    }
+  }
+</style>

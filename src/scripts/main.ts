@@ -470,21 +470,51 @@ qas.forEach((d) => {
 });
 
 /* ---------- Formulir lead ---------- */
+// Proteksi sederhana di sisi peramban: honeypot, jeda minimal pengisian,
+// pertanyaan hitungan acak, batas tautan, dan jeda 60 detik antar kiriman.
+// Penyaringan spam utama tetap di layanan penerima (FormSubmit).
 const form = $<HTMLFormElement>('[data-lead]');
 const done = $('[data-lead-done]');
 const COOLDOWN_KEY = 'na-lead-at';
 const COOLDOWN_MS = 60_000;
+const MIN_FILL_MS = 4_000;
+const MAX_LINKS = 1;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+let cekAnswer = '';
+const shownAt = Date.now();
+
+function setupQuestion() {
+  if (!form) return;
+  const wrap = $('[data-cek]', form);
+  const q = $('[data-cek-q]', form);
+  const input = $<HTMLInputElement>('#f-cek', form);
+  if (!wrap || !q || !input) return;
+  const a = 2 + Math.floor(Math.random() * 8);
+  const b = 1 + Math.floor(Math.random() * 9);
+  q.textContent = `${a} + ${b}`;
+  cekAnswer = String(a + b);
+  input.value = '';
+  input.required = true;
+  wrap.hidden = false;
+}
+
+function countLinks(text: string): number {
+  return (text.match(/(https?:\/\/|www\.)/gi) ?? []).length;
+}
 
 function fieldError(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement): string {
   const v = el.value.trim();
   if (el.type === 'checkbox') return (el as HTMLInputElement).checked ? '' : 'Mohon centang persetujuan ini.';
   if (el.required && !v) return 'Wajib diisi.';
   if (el.name === 'kontak' && v) {
-    const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    const email = EMAIL_RE.test(v);
     const phone = /^(\+62|62|0)[\d\s-]{8,15}$/.test(v.replace(/[()]/g, ''));
     if (!email && !phone) return 'Masukkan email atau nomor WhatsApp yang valid.';
   }
   if (el instanceof HTMLTextAreaElement && v.length < el.minLength) return `Ceritakan sedikit lebih detail (min. ${el.minLength} karakter).`;
+  if (el instanceof HTMLTextAreaElement && countLinks(v) > MAX_LINKS) return 'Mohon kirim tanpa banyak tautan; cukup ceritakan kebutuhan Anda.';
+  if (el.name === 'cek' && v && v !== cekAnswer) return 'Jawaban belum tepat. Coba hitung lagi.';
   return '';
 }
 
@@ -505,7 +535,8 @@ function showError(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElemen
 }
 
 if (form && done) {
-  const controls = $$<HTMLInputElement>('input:not([name="_gotcha"]), select, textarea', form);
+  setupQuestion();
+  const controls = $$<HTMLInputElement>('input:not([type="hidden"]):not([name="_honey"]), select, textarea', form);
   controls.forEach((el) => {
     el.addEventListener('blur', () => el.value && showError(el, fieldError(el)));
     el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && showError(el, fieldError(el)));
@@ -526,8 +557,8 @@ if (form && done) {
     }
 
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    // Honeypot terisi → anggap bot, tampilkan sukses tanpa mengirim.
-    if (data._gotcha) {
+    // Honeypot terisi atau formulir diisi terlalu cepat → anggap bot, tampilkan sukses tanpa mengirim.
+    if (data._honey || Date.now() - shownAt < MIN_FILL_MS) {
       finish('Pesan Anda sudah kami terima.');
       return;
     }
@@ -540,48 +571,37 @@ if (form && done) {
       return;
     }
 
-    delete data._gotcha;
-    const endpoint = form.dataset.endpoint;
+    const endpoint = form.dataset.endpoint ?? '';
     const email = form.dataset.email ?? '';
     form.classList.add('is-sending');
     const submit = $<HTMLButtonElement>('.lead__submit', form);
     if (submit) submit.disabled = true;
 
     try {
-      if (endpoint) {
-        // Formspree: `_subject` jadi judul email, `email` dipakai sebagai reply-to.
-        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.kontak);
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            ...data,
-            persetujuan: 'Ya',
-            ...(isEmail ? { email: data.kontak } : {}),
-            _subject: `Inquiry NataAlur — ${data.perusahaan} (${data.jenis_usaha})`,
-            sumber: 'nataalur.my.id',
-          }),
-        });
-        if (!res.ok) {
-          const json = await res.json().catch(() => null);
-          const detail = json?.errors?.map((x: { message: string }) => x.message).join(' ');
-          throw new Error(detail || String(res.status));
-        }
-        finish('Pesan Anda sudah kami terima. Tim akan menghubungi melalui kontak yang Anda berikan.');
-      } else {
-        const subject = `Diskusi kebutuhan ERP — ${data.perusahaan}`;
-        const body = [
-          `Nama: ${data.nama}`,
-          `Perusahaan: ${data.perusahaan}`,
-          `Kontak: ${data.kontak}`,
-          `Jenis usaha: ${data.jenis_usaha}`,
-          '',
-          'Gambaran kebutuhan:',
-          data.kebutuhan,
-        ].join('\n');
-        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        finish(`Aplikasi email Anda akan terbuka dengan pesan yang sudah terisi. Jika tidak terbuka, kirim langsung ke ${email}.`);
+      const isEmail = EMAIL_RE.test(data.kontak);
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          nama: data.nama,
+          perusahaan: data.perusahaan,
+          kontak: data.kontak,
+          jenis_usaha: data.jenis_usaha,
+          kebutuhan: data.kebutuhan,
+          persetujuan: 'Ya',
+          sumber: 'nataalur.my.id',
+          // FormSubmit: judul email, tampilan tabel, balasan langsung ke pengirim.
+          _subject: `Inquiry NataAlur — ${data.perusahaan} (${data.jenis_usaha})`,
+          _template: 'table',
+          _captcha: 'false',
+          ...(isEmail ? { _replyto: data.kontak, email: data.kontak } : {}),
+        }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || json?.success === 'false' || json?.success === false) {
+        throw new Error(json?.message || String(res.status));
       }
+      finish('Pesan Anda sudah kami terima. Tim akan menghubungi melalui kontak yang Anda berikan.');
       try { localStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch { /* abaikan */ }
     } catch (error) {
       console.error('Formulir gagal dikirim:', error);
@@ -603,6 +623,7 @@ if (form && done) {
 
   $('[data-lead-reset]', done)?.addEventListener('click', () => {
     form.reset();
+    setupQuestion();
     done.hidden = true;
     form.hidden = false;
     $<HTMLInputElement>('input', form)?.focus();
