@@ -1,0 +1,12 @@
+# NataAlur ERP
+
+> NataAlur ERP adalah aplikasi ERP berbasis web untuk workshop, konveksi, toko dengan beberapa outlet, dan distributor dengan gudang. Satu data untuk penawaran, pesanan, kasir, stok antar gudang, produksi, faktur, dan gaji, yang dapat dipasang di server yang dikelola perusahaan.
+
+## Halaman
+
+- [Beranda](https://nataalur.my.id/): fitur, alur kerja per jenis usaha, dan pertanyaan umum
+- [Kebijakan privasi](https://nataalur.my.id/kebijakan-privasi/): data formulir kontak dan cara pengelolaannya
+
+## Kontak
+
+- Email: natasolusi@proton.me

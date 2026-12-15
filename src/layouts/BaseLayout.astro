@@ -10,19 +10,39 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Node JSON-LD tambahan untuk halaman ini (masuk ke @graph yang sama). */
+  ld?: Record<string, unknown>[];
 }
 
-const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const { title = site.title, description = site.description, noindex = false, ld = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/og-image.png', site.url).href;
 
-// Hanya fakta yang terverifikasi: nama, URL, logo.
+// Hanya fakta yang terverifikasi. Nama badan usaha, sameAs, dan harga
+// sengaja belum dimasukkan sampai datanya pasti.
+const home = new URL('/', site.url).href;
 const orgLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.name,
-  url: site.url,
-  logo: new URL('/icon-512.png', site.url).href,
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${home}#organization`,
+      name: site.name,
+      url: home,
+      logo: { '@type': 'ImageObject', url: new URL('/icon-512.png', site.url).href, width: 512, height: 512 },
+      email: site.email,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['id'] },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      url: home,
+      name: 'NataAlur ERP',
+      inLanguage: 'id-ID',
+      publisher: { '@id': `${home}#organization` },
+    },
+    ...ld,
+  ],
 };
 ---
 
