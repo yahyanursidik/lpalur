@@ -2,9 +2,9 @@
 export const site = {
   name: 'NataAlur',
   url: 'https://nataalur.my.id',
-  title: 'NataAlur ERP untuk Workshop, Toko, dan Gudang',
+  title: 'Aplikasi ERP untuk Workshop, Toko & Gudang | NataAlur',
   description:
-    'Kelola pesanan, kasir, stok antar gudang, produksi, faktur, dan gaji dengan NataAlur ERP. Pantau cabang dari ponsel atau komputer.',
+    'Aplikasi ERP berbasis web untuk konveksi, toko multi outlet, dan distributor: pesanan, kasir, stok antar gudang, produksi, faktur, dan gaji dalam satu data.',
   tagline: 'Menata Alur, Menguatkan Usaha.',
   // Email kontak resmi. Bisa ditimpa lewat PUBLIC_CONTACT_EMAIL.
   email: import.meta.env.PUBLIC_CONTACT_EMAIL || 'natasolusi@proton.me',

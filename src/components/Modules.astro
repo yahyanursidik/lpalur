@@ -22,7 +22,8 @@ const listJoin = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0,
       <div class="section-head" data-reveal>
         <span class="eyebrow">Fitur</span>
         <h2 id="fitur-title">Dari kasir sampai gudang, satu <Scribble variant="circle">data.</Scribble></h2>
-        <p>Cakupan fitur berdasarkan NataAlur ERP v0.22.0.</p>
+        <p>NataAlur ERP adalah aplikasi ERP berbasis web untuk workshop, konveksi, toko dengan beberapa outlet, dan distributor dengan gudang. Penawaran, pesanan, kasir, stok antar gudang, produksi, faktur, dan gaji tercatat dalam satu data, dan dapat dipasang di server yang dikelola perusahaan.</p>
+        <p class="modules__ver">Cakupan fitur berdasarkan NataAlur ERP v0.22.0.</p>
       </div>
       <p class="modules__hint" data-reveal style="--d:120" aria-live="polite" data-mod-hint>
         <span class="modules__hint-dot" aria-hidden="true"></span>
@@ -76,6 +77,11 @@ const listJoin = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0,
 
   .modules__head .section-head {
     margin-bottom: 0;
+  }
+
+  .modules__head .section-head .modules__ver {
+    margin-top: 10px;
+    font-size: 0.875rem;
   }
 
   .modules__hint {

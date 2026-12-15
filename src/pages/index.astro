@@ -9,9 +9,40 @@ import Modules from '../components/Modules.astro';
 import Industries from '../components/Industries.astro';
 import FAQ from '../components/FAQ.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import { site, features, faqs } from '../data/site';
+
+// JSON-LD beranda: produk dan FAQ, diambil dari data yang sama dengan teks di halaman.
+const home = new URL('/', site.url).href;
+const plain = (html: string) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const ld = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${home}#software`,
+    name: 'NataAlur ERP',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'ERP',
+    operatingSystem: 'Web (peramban ponsel dan komputer)',
+    softwareVersion: '0.22.0',
+    inLanguage: 'id-ID',
+    url: home,
+    image: new URL('/og-image.png', site.url).href,
+    description: site.description,
+    featureList: features.map((f) => f.name),
+    publisher: { '@id': `${home}#organization` },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${home}#faq`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: plain(f.a) },
+    })),
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout ld={ld}>
   <Hero />
   <DashboardPreview />
   <Clients />

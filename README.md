@@ -65,14 +65,9 @@ Build menghasilkan file statis di `dist/` — cocok untuk Cloudflare Pages, Netl
 
 Setelah domain aktif: pastikan HTTPS, cek `https://nataalur.my.id/sitemap-index.xml` dan `/robots.txt`, lalu daftarkan sitemap di Google Search Console.
 
-Header keamanan yang disarankan (atur di platform hosting):
+Domain utama adalah `nataalur.my.id` (tanpa www), sama dengan `site` di `astro.config.mjs`, canonical, dan sitemap. Di Vercel, jadikan domain ini primary dan alihkan `www.nataalur.my.id` ke sana.
 
-```
-Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; frame-ancestors 'none'
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=()
-```
+Di Vercel, header keamanan (CSP, `nosniff`, Referrer-Policy, Permissions-Policy) dan `trailingSlash` sudah diatur di `vercel.json`. Untuk platform lain, pasang header yang sama dengan isi `vercel.json`. Kalau menambah layanan luar (font, analitik, formulir lain), tambahkan domainnya ke CSP.
 
 ## Prosedur pembaruan konten
 
